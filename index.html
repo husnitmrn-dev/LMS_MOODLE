@@ -766,7 +766,8 @@
         <span class="kicker">Practice Exam</span>
         <h2>CAPM - Study Hall Section 1</h2>
         <p>75 soal dalam format pilihan ganda, multi-pilihan, pemadanan, dan urutan.</p>
-        <div class="exam-launcher-meta"><span>75 Soal</span><span>180 Menit</span><span>Review Jawaban</span></div>
+        <div class="exam-launcher-meta"><span id="examQuestionCount">75 Soal</span><span>180 Menit</span><span>Review Jawaban</span></div>
+        <p id="examLoadStatus" role="status" aria-live="polite"></p>
       </div>
       <button class="btn btn-primary" type="button" id="startExamBtn">Mulai Exam</button>
     </section>
@@ -924,8 +925,13 @@
     </div>
   </div>
 
-  <script src="capm_questions.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = 'https://ivlqnyzgmkmyulmxssqq.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_AZ-OY2Okim0PpPlFLm1x4A_AzUKwe0W';
+    const EXAM_TITLE = 'CAPM Study Hall Section 1';
+    let CAPM_QUESTIONS = [];
+
     const backdrop = document.getElementById('modalBackdrop');
     const modalTitle = document.getElementById('modalTitle');
 
@@ -972,12 +978,86 @@
     const examQuestionWrap = document.getElementById('examQuestionWrap');
     const examProgressBar = document.getElementById('examProgressBar');
     const examTimer = document.getElementById('examTimer');
+    const startExamBtn = document.getElementById('startExamBtn');
+    const examLoadStatus = document.getElementById('examLoadStatus');
     let examIndex = 0;
     let examAnswers = {};
     let examFlags = new Set();
     let examSeconds = 180 * 60;
     let examTimerId = null;
     let examFinished = false;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    async function loadExamQuestions() {
+      startExamBtn.disabled = true;
+      examLoadStatus.textContent = 'Memuat soal dari Supabase...';
+
+      if (!window.supabase || !window.supabase.createClient) {
+        examLoadStatus.textContent = 'Library Supabase gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.';
+        return;
+      }
+
+      if (SUPABASE_PUBLISHABLE_KEY === 'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE') {
+        examLoadStatus.textContent = 'Masukkan Supabase publishable key di konfigurasi halaman sebelum memulai exam.';
+        return;
+      }
+
+      try {
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const { data: exam, error: examError } = await supabaseClient
+          .from('exams')
+          .select('id')
+          .eq('title', EXAM_TITLE)
+          .single();
+
+        if (examError) throw examError;
+
+        const { data: questions, error: questionsError } = await supabaseClient
+          .from('exam_questions')
+          .select('number, type, question, options, correct, pairs, items, explanation')
+          .eq('exam_id', exam.id)
+          .order('number', { ascending: true });
+
+        if (questionsError) throw questionsError;
+        if (!questions || questions.length === 0) {
+          throw new Error('Tidak ada soal untuk exam ini. Periksa isi tabel exam_questions dan exam_id.');
+        }
+
+        const supportedTypes = ['multiple', 'match', 'order'];
+        for (const question of questions) {
+          if (!Number.isInteger(question.number) || !supportedTypes.includes(question.type) ||
+              typeof question.question !== 'string' || !Array.isArray(question.correct)) {
+            throw new Error(`Format soal nomor ${question.number || '?'} tidak sesuai.`);
+          }
+          if (question.type === 'multiple' && !Array.isArray(question.options)) {
+            throw new Error(`Pilihan jawaban soal nomor ${question.number} tidak valid.`);
+          }
+          if (question.type === 'match' && !Array.isArray(question.pairs)) {
+            throw new Error(`Pasangan jawaban soal nomor ${question.number} tidak valid.`);
+          }
+          if (question.type === 'order' && !Array.isArray(question.items)) {
+            throw new Error(`Urutan jawaban soal nomor ${question.number} tidak valid.`);
+          }
+        }
+
+        CAPM_QUESTIONS = questions;
+        document.getElementById('examQuestionCount').textContent = `${questions.length} Soal`;
+        examLoadStatus.textContent = `${questions.length} soal berhasil dimuat.`;
+        startExamBtn.disabled = false;
+      } catch (error) {
+        console.error('Gagal memuat exam dari Supabase:', error);
+        examLoadStatus.textContent = `Gagal memuat exam: ${error.message}`;
+      }
+    }
 
     function formatTime(seconds) {
       const hours = Math.floor(seconds / 3600);
@@ -1034,8 +1114,8 @@
       question.options.forEach(option => {
         const checked = multi ? selected.includes(option.key) : examAnswers[examIndex] === option.key;
         html += `<label class="exam-option ${checked ? 'selected' : ''}">
-          <input type="${multi ? 'checkbox' : 'radio'}" name="exam-option" value="${option.key}" ${checked ? 'checked' : ''}>
-          <span class="exam-option-key">${option.key}</span><span>${option.text}</span>
+          <input type="${multi ? 'checkbox' : 'radio'}" name="exam-option" value="${escapeHtml(option.key)}" ${checked ? 'checked' : ''}>
+          <span class="exam-option-key">${escapeHtml(option.key)}</span><span>${escapeHtml(option.text)}</span>
         </label>`;
       });
       html += '</div>';
@@ -1058,10 +1138,10 @@
       const choices = question.pairs.map(pair => pair.right);
       let html = '<div class="exam-match">';
       question.pairs.forEach((pair, pairIndex) => {
-        html += `<div class="exam-match-row"><strong>${pair.left}</strong><select data-match="${pairIndex}" aria-label="${pair.left}">
+        html += `<div class="exam-match-row"><strong>${escapeHtml(pair.left)}</strong><select data-match="${pairIndex}" aria-label="${escapeHtml(pair.left)}">
           <option value="">Pilih jawaban</option>`;
         choices.forEach(choice => {
-          html += `<option value="${choice}" ${answers[pair.left] === choice ? 'selected' : ''}>${choice}</option>`;
+          html += `<option value="${escapeHtml(choice)}" ${answers[pair.left] === choice ? 'selected' : ''}>${escapeHtml(choice)}</option>`;
         });
         html += '</select></div>';
       });
@@ -1084,7 +1164,7 @@
       let html = '<div class="exam-order-list" id="examOrderList">';
       answers.forEach((item, itemIndex) => {
         html += `<div class="exam-order-item" draggable="true" data-index="${itemIndex}">
-          <span>${item}</span><div class="exam-order-actions">
+          <span>${escapeHtml(item)}</span><div class="exam-order-actions">
             <button type="button" data-order="up" ${itemIndex === 0 ? 'disabled' : ''}>↑</button>
             <button type="button" data-order="down" ${itemIndex === answers.length - 1 ? 'disabled' : ''}>↓</button>
           </div></div>`;
@@ -1110,7 +1190,7 @@
         item.addEventListener('dragstart', event => event.dataTransfer.setData('text/plain', item.dataset.index));
         item.addEventListener('dragover', event => event.preventDefault());
         item.addEventListener('drop', event => {
-          event.preventEventDefault();
+          event.preventDefault();
           const from = Number(event.dataTransfer.getData('text/plain'));
           const to = Number(item.dataset.index);
           const moved = answers.splice(from, 1)[0];
@@ -1123,12 +1203,12 @@
 
     function renderExamQuestion() {
       const question = CAPM_QUESTIONS[examIndex];
-      examQuestionWrap.innerHTML = `<div class="exam-question-label">Soal ${question.number} dari 75</div>
-        <div class="exam-question-text">${question.question}</div>`;
+      examQuestionWrap.innerHTML = `<div class="exam-question-label">Soal ${question.number} dari ${CAPM_QUESTIONS.length}</div>
+        <div class="exam-question-text">${escapeHtml(question.question)}</div>`;
       if (question.type === 'multiple') renderMultipleQuestion(question);
       if (question.type === 'match') renderMatchQuestion(question);
       if (question.type === 'order') renderOrderQuestion(question);
-      examQuestionWrap.insertAdjacentHTML('beforeend', `<div class="exam-explanation" id="examExplanation"><strong>Pembahasan:</strong> ${question.explanation}</div>
+      examQuestionWrap.insertAdjacentHTML('beforeend', `<div class="exam-explanation" id="examExplanation"><strong>Pembahasan:</strong> ${escapeHtml(question.explanation || '')}</div>
         <button class="btn btn-ghost" type="button" id="reviewAnswerBtn" style="margin-top:14px">Tinjau jawaban</button>`);
       document.getElementById('reviewAnswerBtn').addEventListener('click', () => {
         document.getElementById('examExplanation').classList.toggle('open');
@@ -1192,7 +1272,7 @@
       });
     }
 
-    document.getElementById('startExamBtn').addEventListener('click', startExam);
+    startExamBtn.addEventListener('click', startExam);
     document.getElementById('exitExamBtn').addEventListener('click', closeExam);
     document.getElementById('flagBtn').addEventListener('click', () => {
       examFlags.has(examIndex) ? examFlags.delete(examIndex) : examFlags.add(examIndex);
@@ -1212,6 +1292,7 @@
         finishExam();
       }
     });
+    loadExamQuestions();
   </script>
 </body>
 </html>
