@@ -473,6 +473,108 @@
       font-size: 13px;
     }
 
+    .exam-launcher {
+      margin: 32px auto 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      border: 1px solid #ddd7ff;
+      border-radius: 16px;
+      padding: 26px 30px;
+      background: linear-gradient(135deg, #f7f5ff, #fff8f1);
+    }
+    .exam-launcher h2 { margin: 4px 0 6px; color: var(--navy); font-family: "Plus Jakarta Sans", sans-serif; }
+    .exam-launcher p { margin: 0; color: var(--muted); }
+    .exam-launcher-meta { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .exam-launcher-meta span { border-radius: 999px; padding: 6px 10px; background: #fff; color: var(--purple-dark); font-size: 12px; font-weight: 800; }
+
+    .exam-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      background: #f4f6fb;
+      color: var(--text);
+    }
+    .exam-overlay.open { display: block; }
+    .exam-shell { height: 100%; display: grid; grid-template-rows: 68px 1fr; }
+    .exam-header {
+      display: grid;
+      grid-template-columns: 240px 1fr 240px;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+      background: #fff;
+    }
+    .exam-brand { color: var(--navy); font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; }
+    .exam-progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: #eceef4; }
+    .exam-progress-bar { height: 100%; width: 0; border-radius: inherit; background: var(--purple); transition: width .2s ease; }
+    .exam-tools { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+    .exam-timer { min-width: 92px; text-align: center; border-radius: 8px; padding: 9px 10px; background: #fff1df; color: #9b5a20; font-weight: 800; }
+    .exam-layout { min-height: 0; display: grid; grid-template-columns: 290px 1fr; }
+    .exam-sidebar { overflow-y: auto; border-right: 1px solid var(--line); padding: 18px; background: #fff; }
+    .exam-sidebar h3 { margin: 4px 0 14px; color: var(--navy); font-size: 16px; }
+    .exam-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .exam-nav-btn {
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .exam-nav-btn.current { border-color: var(--purple); box-shadow: 0 0 0 2px #ece8ff; color: var(--purple-dark); }
+    .exam-nav-btn.answered { background: #eaf8ee; border-color: #b9dfc5; color: #267348; }
+    .exam-nav-btn.flagged { background: #fff4df; border-color: #ecc989; }
+    .exam-main { min-height: 0; overflow-y: auto; }
+    .exam-question-wrap { max-width: 860px; margin: 0 auto; padding: 38px 28px 120px; }
+    .exam-question-label { color: var(--purple); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .exam-question-text { margin: 10px 0 24px; color: var(--navy); font-size: 21px; line-height: 1.55; white-space: pre-line; }
+    .exam-options { display: grid; gap: 10px; }
+    .exam-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: .15s ease;
+    }
+    .exam-option:hover { border-color: #c9c2ff; }
+    .exam-option.selected { border-color: var(--purple); background: #f7f5ff; box-shadow: 0 0 0 2px #ece8ff; }
+    .exam-option input { margin-top: 3px; accent-color: var(--purple); }
+    .exam-option-key { min-width: 24px; color: var(--purple-dark); font-weight: 800; }
+    .exam-footer {
+      position: fixed;
+      left: 290px;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding: 14px 24px;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(8px);
+    }
+    .exam-footer-actions { display: flex; gap: 8px; }
+    .exam-match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .exam-match-row select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; color: var(--text); }
+    .exam-order-list { display: grid; gap: 8px; }
+    .exam-order-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; background: #fff; cursor: grab; }
+    .exam-order-actions { display: flex; gap: 5px; }
+    .exam-order-actions button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--navy); }
+    .exam-explanation { display: none; margin-top: 20px; border-left: 4px solid var(--purple); border-radius: 8px; padding: 14px 16px; background: #f7f5ff; line-height: 1.55; }
+    .exam-explanation.open { display: block; }
+    .exam-result { max-width: 700px; margin: 60px auto; border: 1px solid var(--line); border-radius: 16px; padding: 34px; background: #fff; text-align: center; }
+    .exam-score { margin: 12px 0 4px; color: var(--purple); font-family: "Plus Jakarta Sans", sans-serif; font-size: 58px; font-weight: 800; }
+    .exam-result-actions { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -528,6 +630,15 @@
       .cta-art { display: none; }
       .footer-main { grid-template-columns: 2fr 1fr 1fr; }
       .footer-main .footer-col:last-child { display: none; }
+      .exam-launcher { grid-template-columns: 1fr; }
+      .exam-launcher .btn { width: 100%; }
+      .exam-header { grid-template-columns: 1fr auto; padding-inline: 14px; }
+      .exam-progress-track { display: none; }
+      .exam-layout { grid-template-columns: 1fr; }
+      .exam-sidebar { display: none; }
+      .exam-footer { left: 0; padding: 10px 12px; }
+      .exam-question-wrap { padding: 26px 16px 110px; }
+      .exam-match-row { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -648,6 +759,16 @@
         <a class="category" href="#courses"><span class="category-icon">◎</span><span><strong>Soft Skills</strong><small>180 Kelas</small></span></a>
         <a class="category" href="#courses"><span class="category-icon">＋</span><span><strong>Data Science</strong><small>210 Kelas</small></span></a>
       </div>
+    </section>
+
+    <section class="container exam-launcher" aria-label="Practice exam CAPM">
+      <div>
+        <span class="kicker">Practice Exam</span>
+        <h2>CAPM - Study Hall Section 1</h2>
+        <p>75 soal dalam format pilihan ganda, multi-pilihan, pemadanan, dan urutan.</p>
+        <div class="exam-launcher-meta"><span>75 Soal</span><span>180 Menit</span><span>Review Jawaban</span></div>
+      </div>
+      <button class="btn btn-primary" type="button" id="startExamBtn">Mulai Exam</button>
     </section>
 
     <section class="courses" id="courses">
@@ -777,6 +898,33 @@
     </div>
   </div>
 
+  <div class="exam-overlay" id="examOverlay" role="dialog" aria-modal="true" aria-label="CAPM practice exam">
+    <div class="exam-shell" id="examShell">
+      <header class="exam-header">
+        <div class="exam-brand">CAPM Section 1</div>
+        <div class="exam-progress-track"><div class="exam-progress-bar" id="examProgressBar"></div></div>
+        <div class="exam-tools"><div class="exam-timer" id="examTimer">03:00:00</div><button class="btn btn-ghost" type="button" id="exitExamBtn">Keluar</button></div>
+      </header>
+      <div class="exam-layout">
+        <aside class="exam-sidebar">
+          <h3>Daftar Soal</h3>
+          <div class="exam-grid" id="examGrid"></div>
+        </aside>
+        <main class="exam-main" id="examMain">
+          <div class="exam-question-wrap" id="examQuestionWrap"></div>
+        </main>
+      </div>
+      <footer class="exam-footer">
+        <button class="btn btn-ghost" type="button" id="flagBtn">⚑ Tandai</button>
+        <div class="exam-footer-actions">
+          <button class="btn btn-ghost" type="button" id="prevBtn">Sebelumnya</button>
+          <button class="btn btn-primary" type="button" id="nextBtn">Selanjutnya</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="capm_questions.js"></script>
   <script>
     const backdrop = document.getElementById('modalBackdrop');
     const modalTitle = document.getElementById('modalTitle');
@@ -817,6 +965,252 @@
       document.querySelectorAll('.course-card').forEach((card) => {
         card.style.display = card.dataset.title.toLowerCase().includes(query) ? '' : 'none';
       });
+    });
+
+    const examOverlay = document.getElementById('examOverlay');
+    const examGrid = document.getElementById('examGrid');
+    const examQuestionWrap = document.getElementById('examQuestionWrap');
+    const examProgressBar = document.getElementById('examProgressBar');
+    const examTimer = document.getElementById('examTimer');
+    let examIndex = 0;
+    let examAnswers = {};
+    let examFlags = new Set();
+    let examSeconds = 180 * 60;
+    let examTimerId = null;
+    let examFinished = false;
+
+    function formatTime(seconds) {
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+      return [hours, minutes, secs].map(value => String(value).padStart(2, '0')).join(':');
+    }
+
+    function startExamTimer() {
+      clearInterval(examTimerId);
+      examTimer.textContent = formatTime(examSeconds);
+      examTimerId = setInterval(() => {
+        examSeconds -= 1;
+        examTimer.textContent = formatTime(Math.max(0, examSeconds));
+        if (examSeconds <= 0) finishExam();
+      }, 1000);
+    }
+
+    function hasAnswer(index) {
+      const answer = examAnswers[index];
+      if (answer == null) return false;
+      if (Array.isArray(answer)) return answer.length > 0;
+      if (typeof answer === 'object') return Object.keys(answer).length > 0;
+      if (typeof answer === 'string') return answer.length > 0;
+      return false;
+    }
+
+    function renderExamNav() {
+      examGrid.innerHTML = '';
+      CAPM_QUESTIONS.forEach((question, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'exam-nav-btn';
+        button.textContent = index + 1;
+        if (index === examIndex) button.classList.add('current');
+        if (hasAnswer(index)) button.classList.add('answered');
+        if (examFlags.has(index)) button.classList.add('flagged');
+        button.addEventListener('click', () => {
+          examIndex = index;
+          renderExamQuestion();
+        });
+        examGrid.appendChild(button);
+      });
+      examProgressBar.style.width = ((examIndex + 1) / CAPM_QUESTIONS.length * 100) + '%';
+      document.getElementById('prevBtn').disabled = examIndex === 0;
+      document.getElementById('nextBtn').textContent = examIndex === CAPM_QUESTIONS.length - 1 ? 'Selesai' : 'Selanjutnya';
+      document.getElementById('flagBtn').textContent = examFlags.has(examIndex) ? '⚑ Ditandai' : '⚑ Tandai';
+    }
+
+    function renderMultipleQuestion(question) {
+      const multi = question.correct.length > 1;
+      const selected = examAnswers[examIndex] || [];
+      let html = '<div class="exam-options">';
+      question.options.forEach(option => {
+        const checked = multi ? selected.includes(option.key) : examAnswers[examIndex] === option.key;
+        html += `<label class="exam-option ${checked ? 'selected' : ''}">
+          <input type="${multi ? 'checkbox' : 'radio'}" name="exam-option" value="${option.key}" ${checked ? 'checked' : ''}>
+          <span class="exam-option-key">${option.key}</span><span>${option.text}</span>
+        </label>`;
+      });
+      html += '</div>';
+      examQuestionWrap.insertAdjacentHTML('beforeend', html);
+      examQuestionWrap.querySelectorAll('.exam-option input').forEach(input => {
+        input.addEventListener('change', () => {
+          if (multi) {
+            const keys = [...examQuestionWrap.querySelectorAll('.exam-option input:checked')].map(item => item.value);
+            examAnswers[examIndex] = keys;
+          } else {
+            examAnswers[examIndex] = input.value;
+          }
+          renderExamNav();
+        });
+      });
+    }
+
+    function renderMatchQuestion(question) {
+      const answers = examAnswers[examIndex] || {};
+      const choices = question.pairs.map(pair => pair.right);
+      let html = '<div class="exam-match">';
+      question.pairs.forEach((pair, pairIndex) => {
+        html += `<div class="exam-match-row"><strong>${pair.left}</strong><select data-match="${pairIndex}" aria-label="${pair.left}">
+          <option value="">Pilih jawaban</option>`;
+        choices.forEach(choice => {
+          html += `<option value="${choice}" ${answers[pair.left] === choice ? 'selected' : ''}>${choice}</option>`;
+        });
+        html += '</select></div>';
+      });
+      html += '</div>';
+      examQuestionWrap.insertAdjacentHTML('beforeend', html);
+      examQuestionWrap.querySelectorAll('select').forEach(select => {
+        select.addEventListener('change', () => {
+          const pair = question.pairs[Number(select.dataset.match)];
+          const next = examAnswers[examIndex] ? { ...examAnswers[examIndex] } : {};
+          if (select.value) next[pair.left] = select.value;
+          else delete next[pair.left];
+          examAnswers[examIndex] = next;
+          renderExamNav();
+        });
+      });
+    }
+
+    function renderOrderQuestion(question) {
+      const answers = examAnswers[examIndex] || [...question.items].sort(() => Math.random() - 0.5);
+      let html = '<div class="exam-order-list" id="examOrderList">';
+      answers.forEach((item, itemIndex) => {
+        html += `<div class="exam-order-item" draggable="true" data-index="${itemIndex}">
+          <span>${item}</span><div class="exam-order-actions">
+            <button type="button" data-order="up" ${itemIndex === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" data-order="down" ${itemIndex === answers.length - 1 ? 'disabled' : ''}>↓</button>
+          </div></div>`;
+      });
+      html += '</div>';
+      examQuestionWrap.insertAdjacentHTML('beforeend', html);
+      examAnswers[examIndex] = answers;
+
+      const list = document.getElementById('examOrderList');
+      list.querySelectorAll('[data-order]').forEach(button => {
+        button.addEventListener('click', () => {
+          const item = button.closest('.exam-order-item');
+          const index = Number(item.dataset.index);
+          const delta = button.dataset.order === 'up' ? -1 : 1;
+          const newIndex = index + delta;
+          if (newIndex < 0 || newIndex >= answers.length) return;
+          [answers[index], answers[newIndex]] = [answers[newIndex], answers[index]];
+          examAnswers[examIndex] = answers;
+          renderExamQuestion();
+        });
+      });
+      list.querySelectorAll('.exam-order-item').forEach(item => {
+        item.addEventListener('dragstart', event => event.dataTransfer.setData('text/plain', item.dataset.index));
+        item.addEventListener('dragover', event => event.preventDefault());
+        item.addEventListener('drop', event => {
+          event.preventEventDefault();
+          const from = Number(event.dataTransfer.getData('text/plain'));
+          const to = Number(item.dataset.index);
+          const moved = answers.splice(from, 1)[0];
+          answers.splice(to, 0, moved);
+          examAnswers[examIndex] = answers;
+          renderExamQuestion();
+        });
+      });
+    }
+
+    function renderExamQuestion() {
+      const question = CAPM_QUESTIONS[examIndex];
+      examQuestionWrap.innerHTML = `<div class="exam-question-label">Soal ${question.number} dari 75</div>
+        <div class="exam-question-text">${question.question}</div>`;
+      if (question.type === 'multiple') renderMultipleQuestion(question);
+      if (question.type === 'match') renderMatchQuestion(question);
+      if (question.type === 'order') renderOrderQuestion(question);
+      examQuestionWrap.insertAdjacentHTML('beforeend', `<div class="exam-explanation" id="examExplanation"><strong>Pembahasan:</strong> ${question.explanation}</div>
+        <button class="btn btn-ghost" type="button" id="reviewAnswerBtn" style="margin-top:14px">Tinjau jawaban</button>`);
+      document.getElementById('reviewAnswerBtn').addEventListener('click', () => {
+        document.getElementById('examExplanation').classList.toggle('open');
+      });
+      document.getElementById('examMain').scrollTop = 0;
+      renderExamNav();
+    }
+
+    function startExam() {
+      examIndex = 0;
+      examAnswers = {};
+      examFlags = new Set();
+      examSeconds = 180 * 60;
+      examFinished = false;
+      examOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderExamQuestion();
+      startExamTimer();
+    }
+
+    function closeExam() {
+      if (!examFinished && !confirm('Keluar dari exam? Jawaban yang belum dikumpulkan akan hilang.')) return;
+      clearInterval(examTimerId);
+      examOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function finishExam() {
+      clearInterval(examTimerId);
+      examFinished = true;
+      let correctCount = 0;
+      CAPM_QUESTIONS.forEach((question, index) => {
+        const answer = examAnswers[index];
+        if (question.type === 'multiple') {
+          if (question.correct.length === 1) {
+            if (answer === question.correct[0]) correctCount++;
+          } else if (Array.isArray(answer) && [...answer].sort().join('|') === [...question.correct].sort().join('|')) {
+            correctCount++;
+          }
+        } else if (question.type === 'match') {
+          if (answer && question.pairs.every(pair => answer[pair.left] === pair.right)) correctCount++;
+        } else if (question.type === 'order') {
+          if (Array.isArray(answer) && answer.join('|') === question.correct.join('|')) correctCount++;
+        }
+      });
+      const percent = Math.round(correctCount / CAPM_QUESTIONS.length * 100);
+      examQuestionWrap.innerHTML = `<div class="exam-result">
+        <span class="kicker">Hasil Exam</span>
+        <div class="exam-score">${percent}%</div>
+        <p><strong>${correctCount}</strong> jawaban benar dari <strong>${CAPM_QUESTIONS.length}</strong> soal</p>
+        <div class="exam-result-actions">
+          <button class="btn btn-ghost" type="button" id="reviewExamBtn">Tinjau Semua Soal</button>
+          <button class="btn btn-primary" type="button" id="closeResultBtn">Selesai</button>
+        </div>
+      </div>`;
+      document.getElementById('closeResultBtn').addEventListener('click', closeExam);
+      document.getElementById('reviewExamBtn').addEventListener('click', () => {
+        examFinished = false;
+        examIndex = 0;
+        renderExamQuestion();
+      });
+    }
+
+    document.getElementById('startExamBtn').addEventListener('click', startExam);
+    document.getElementById('exitExamBtn').addEventListener('click', closeExam);
+    document.getElementById('flagBtn').addEventListener('click', () => {
+      examFlags.has(examIndex) ? examFlags.delete(examIndex) : examFlags.add(examIndex);
+      renderExamNav();
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (examIndex > 0) {
+        examIndex -= 1;
+        renderExamQuestion();
+      }
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (examIndex < CAPM_QUESTIONS.length - 1) {
+        examIndex += 1;
+        renderExamQuestion();
+      } else if (confirm('Kumpulkan jawaban dan lihat hasil exam?')) {
+        finishExam();
+      }
     });
   </script>
 </body>
